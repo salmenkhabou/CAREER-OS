@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CareerOS · Internship search</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body id="home">
+<nav><a class="brand" href="#home"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#148cff"/><path d="M7 16l6 6 12-13M17 22l8-8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>CareerOS</a><div class="tools"><button id="theme" aria-label="Toggle dark mode"></button><button id="bell" aria-label="Notifications"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4zM10 21h4"/></svg><span id="badge"></span></button><span class="avatar">CO</span></div></nav>
+<main id="tracker">
+<div class="tabs"><button data-tab="overview">Overview</button><button data-tab="discover">Discover</button><button data-tab="applications">Applications</button><button data-tab="pipeline">Board</button><button data-tab="people">Contacts</button><button data-tab="reports">Analytics</button><button data-tab="plan">Follow-ups</button><button data-tab="studio">Documents</button><button data-tab="prep">Interview prep</button><button data-tab="templates">Templates</button></div>
+<p id="review">Loading your tracker…</p>
+<section id="pipeline" hidden><div class="line"><h2>Application board</h2><button class="blue" id="boardAdd">+ Add opportunity</button></div><p>Drag a card between stages or use its status menu. Open the card to review details and activity.</p><div id="lanes"></div></section>
+<section id="people" hidden><div class="line"><h2>Recruiter directory</h2><input id="lookup" type="search" aria-label="Find a company or contact" placeholder="Company, name or email"></div><p>Keep contact details and verification sources with each opportunity.</p><div id="directory"></div></section>
+<section id="reports" hidden><div class="line"><h2>Application analytics</h2><select id="scope" aria-label="Reporting period"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div id="metrics"></div><div class="split" id="charts"></div><p id="method"></p></section>
+<section id="alerts" hidden><div class="line"><h2>Notifications</h2><div class="actions"><button id="unread">Unread only</button><button id="markAll" class="blue">Mark all read</button></div></div><div id="messages"></div></section>
+<div role="status" id="toast" hidden></div>
+<section id="overview">
+<header><div><h1>Welcome back</h1><p id="brief">Your internship search</p><div class="actions"><button id="add" class="blue">+ Add opportunity</button><a href="#discover">Explore matches</a></div></div>
+<div class="orb"><video autoplay loop muted playsinline poster="/orb.png" src="/orb.webm" aria-hidden="true"></video></div></header>
+<div id="stats"></div>
+<div class="split"><section><div class="line"><h2>Next actions</h2><a href="#plan">All follow-ups</a></div><div id="upcoming"></div></section>
+<section><div class="line"><h2>Top matches</h2><a href="#discover">View all</a></div><div id="ranked"></div></section></div>
+</section>
+<section id="studio" hidden><h2>Application documents</h2>
+<p>Choose a role, edit the draft and save it to the opportunity. Review names and availability before use.</p>
+<div class="actions"><select id="target" aria-label="Opportunity"></select><select id="language" aria-label="Language"><option>English</option><option>Français</option></select><select id="kind" aria-label="Document type"><option>Cover letter</option><option>CV</option><option>Email</option><option>LinkedIn</option></select></div>
+<div class="split"><section><textarea id="draft" aria-label="Draft text"></textarea><div class="actions"><button id="storeDraft" class="blue">Save draft</button><button id="copyDraft">Copy</button><button id="print">Print / PDF</button><button id="reset">Regenerate</button></div><p role="status" id="notice"></p></section><section id="evidence"></section></div></section>
+<div id="applications" hidden><div class="line"><h2>Applications</h2><button class="blue" id="addMore">+ Add opportunity</button></div><br><div class="line"><input id="search" type="search" placeholder="Search companies, roles or contacts" aria-label="Search"><select id="filter" aria-label="Filter by status"></select></div><div id="rows"></div></div>
+<section id="discover" hidden>
+<div class="line"><h2>Discover internships</h2><button class="blue" id="scan">Scan ITW &amp; Hi Talents</button></div>
+<p>Full-stack, backend, DevOps and applied AI · Six months from 15 February 2027</p>
+<p>Daily search at 09:00 Warsaw time across Indeed, LinkedIn, Welcome to the Jungle, ITW, Hi Talents and employer sites. The quick scan checks recent public ITW and Hi Talents pages. Confirm availability on the listing.</p>
+<div class="actions"><input id="keywords" type="search" placeholder="Skill, role or company" aria-label="Filter discoveries"><select id="board" aria-label="Source"></select><select id="city" aria-label="Location"></select><label><input type="checkbox" id="hiddenJobs"> Dismissed</label><select id="sorting" aria-label="Sort results"><option>Best match</option><option>Newest</option></select><strong id="matches"></strong></div>
+<p id="scanInfo" role="status"></p><div id="cards"></div></section>
+<div id="prep" hidden><h3>Software engineering</h3><p>Prepare a 60-second introduction in English and French. Explain one feature you owned in [Recruitment project], a deployment issue you solved at [Project D] and an access-control decision in [Learning platform]. Give the outcome and one trade-off for each.</p><p>Ask about mentorship, the coding exercise, DevOps responsibilities and internship agreement.</p><h3>French–English AI screening</h3><p>Allow 20–30 minutes for practice. Compare two translations, identify a change of meaning, then give a concise correction. Check the invitation for the actual duration. Confirm submission with support before retrying.</p></div>
+<div id="templates" hidden></div><div id="plan" hidden><h3>Follow-up queue</h3><p>Check the original thread first. Follow up after five business days, then once more after five to seven business days. Pause unanswered leads. Respect any date supplied by a recruiter and retire bounced email addresses.</p><div id="queue"></div></div>
+<footer><button id="export">Export tracker</button><button id="motion">Pause animation</button></footer></main><div id="paper"></div>
+<dialog><form><div class="line"><h2 id="heading"></h2><button type="button" id="close" aria-label="Close">✕</button></div><div id="fields"></div><p id="error" role="alert"></p><button class="blue" id="save">Save changes</button></form></dialog></body></html>

@@ -1,0 +1,22 @@
+{
+  "records": [],
+  "reviewed": "",
+  "templates": [
+    [
+      "English · Application follow-up",
+      "Subject — Re: [Role] application · [Your name]\n\nDear [Name or Hiring Team],\n\nI’m following up on my application for the [role] internship submitted on [date]. I’m particularly interested in [specific team or project], and my experience with [relevant skill or project] would help me contribute to [relevant work].\n\nI’m available from [start date] for [duration], and my university can sign an internship agreement. Could you share the expected timeline for the next steps? I’d be happy to provide any additional information.\n\nKind regards,\n[Your name]"
+    ],
+    [
+      "Français · Relance de candidature",
+      "Objet — Suivi de candidature au stage [intitulé] · [Your name]\n\nBonjour [Madame/Monsieur Nom ou équipe recrutement],\n\nJe me permets de revenir vers vous au sujet de ma candidature au stage [intitulé], envoyée le [date]. Je suis particulièrement intéressé par [projet ou mission] et j’aimerais y contribuer grâce à mon expérience en [compétence ou projet pertinent].\n\nJe suis disponible à partir du [date] pour [durée]. Mon établissement peut signer une convention de stage. Pourriez-vous m’indiquer le calendrier prévu pour les prochaines étapes du recrutement ? Je reste à votre disposition pour tout complément d’information.\n\nBien cordialement,\n[Your name]"
+    ],
+    [
+      "English · Warm contact or referral",
+      "Hi [First name], thank you for offering to help. I’m a final-year software engineering student looking for a six-month internship from [start date], ideally in [area]. Do you know whether your team or anyone in your network is taking on software engineering interns? I’d be happy to share my CV. Thank you, [Name]"
+    ],
+    [
+      "Français · Prise de contact ou mise en relation",
+      "Bonjour [Prénom], merci pour votre proposition d’aide. Je suis en dernière année du cycle ingénieur en génie logiciel et je recherche un stage de six mois à partir du [date], idéalement en [domaine]. Savez-vous si votre équipe ou une entreprise de votre réseau accueille actuellement des stagiaires dans ce domaine ? Je peux vous transmettre mon CV avec plaisir. Bien cordialement, [Name]"
+    ]
+  ]
+}
