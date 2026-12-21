@@ -1,0 +1,10 @@
+.git
+**/.env*
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+api/src/generated
+**/backups
+**/*.sql.gz
+**/*.dump

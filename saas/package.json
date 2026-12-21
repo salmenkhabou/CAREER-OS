@@ -1,0 +1,28 @@
+{
+  "name": "careeros-beta",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "generate": "npm run generate -w api",
+    "build": "npm run build -w api && npm run build -w web",
+    "dev": "concurrently -k -n api,web 'npm run dev -w api' 'npm run dev -w web'",
+    "test": "npm run test -w api",
+    "migrate": "npm run migrate -w api",
+    "check": "node --test smoke.mjs",
+    "check:ui": "node --test browser.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "mysql2": "3.27.0"
+  }
+}
