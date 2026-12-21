@@ -1,0 +1,83 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                   String        @id @default(uuid())
+  email                String        @unique
+  name                 String        @default("")
+  passwordHash         String?
+  profile              Json          @default("{}")
+  googleSubject        String?       @unique
+  gmailToken           String?
+  gmailAddress         String?
+  stripeCustomerId     String?       @unique
+  stripeSubscriptionId String?       @unique
+  stripeCheckoutId     String?       @unique
+  plan                 String        @default("free")
+  billingStatus        String?
+  createdAt            DateTime      @default(now())
+  sessions             Session[]
+  applications         Application[]
+  usage                AiUsage[]
+}
+
+model OAuthState {
+  id        String   @id
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model Session {
+  digest    String   @id
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AiUsage {
+  userId String
+  month  String
+  count  Int    @default(0)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, month])
+}
+
+model Application {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company     String
+  role        String
+  location    String   @default("")
+  url         String   @default("")
+  description String   @default("")
+  pay         String   @default("Unknown")
+  sponsorship String   @default("Unknown")
+  workMode    String   @default("Any")
+  stage       String   @default("Saved")
+  notes       String   @default("")
+  contact     String   @default("")
+  followUp    String   @default("")
+  applied     String   @default("")
+  interview   String   @default("")
+  reply       String   @default("")
+  drafts      Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+}
