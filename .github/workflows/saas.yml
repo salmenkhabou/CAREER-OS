@@ -1,0 +1,79 @@
+name: Test multi-user tracker
+
+on:
+  push:
+    branches: [main, feature/multi-user-saas]
+    paths: ['saas/**', '.github/workflows/saas.yml']
+  pull_request:
+    paths: ['saas/**', '.github/workflows/saas.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: career-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: career_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d career_test"
+          --health-interval 5s --health-timeout 4s --health-retries 15
+    defaults:
+      run:
+        working-directory: saas
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      APP_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgresql://postgres:local_ci_only@127.0.0.1:5432/career_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: saas/package-lock.json
+      - run: npm ci
+      - run: npm run generate && npm run migrate
+      - run: npm test && npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check account isolation and browser flows
+        run: |
+          node api/dist/main.js &
+          api=$!
+          node node_modules/next/dist/bin/next start web -H 127.0.0.1 &
+          web=$!
+          trap 'kill "$api" "$web" || true' EXIT
+          curl --retry 20 --retry-delay 1 --retry-all-errors --fail -sS http://localhost:3000/api/health
+          TEST_API=http://localhost:3000 npm run check
+          npm run check:ui
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: saas
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Boot the Docker stack with an empty disposable database
+        run: |
+          export DB_PASSWORD=$(openssl rand -hex 24)
+          trap 'docker compose down --volumes' EXIT
+          docker compose config --quiet
+          docker compose up --build --detach
+          curl --retry 30 --retry-delay 2 --retry-all-errors --fail -sS http://localhost:3000/api/health
+          TEST_API=http://localhost:3000 node --test smoke.mjs
+          sh backup.sh
